@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Create Virtual Environment",
+      "type": "shell",
+      "command": "python3 -m venv .venv",
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Install Dependencies",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/pip install -r requirements.txt",
+      "problemMatcher": [],
+      "dependsOn": "1. Create Virtual Environment"
+    },
+    {
+      "label": "3. Generate Data",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python src/generate_data.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "4. Train Model",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/python src/train.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "5. Run Tests",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/pytest tests/ -v",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "6. Run API Server",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/uvicorn api.main:app --reload --port 8004",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "7. Run Streamlit App",
+      "type": "shell",
+      "command": "${workspaceFolder}/.venv/bin/streamlit run app/streamlit_app.py",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Full Setup (venv + deps + data + train)",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "1. Create Virtual Environment",
+        "2. Install Dependencies",
+        "3. Generate Data",
+        "4. Train Model"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

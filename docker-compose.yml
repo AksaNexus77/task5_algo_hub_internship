@@ -1,0 +1,23 @@
+version: "3.9"
+services:
+  api:
+    build: .
+    ports:
+      - "8004:8004"
+    env_file:
+      - .env
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8004
+    volumes:
+      - ./models:/app/models
+
+  streamlit:
+    build: .
+    ports:
+      - "8505:8505"
+    env_file:
+      - .env
+    command: streamlit run app/streamlit_app.py --server.port 8505 --server.address 0.0.0.0
+    volumes:
+      - ./models:/app/models
+    depends_on:
+      - api

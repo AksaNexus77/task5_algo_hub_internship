@@ -1,0 +1,33 @@
+{
+  "best_model": "LightGBM",
+  "features": [
+    "N",
+    "P",
+    "K",
+    "temperature",
+    "humidity",
+    "ph",
+    "rainfall",
+    "npk_ratio",
+    "temp_humidity_index"
+  ],
+  "classes": [
+    "banana",
+    "chickpea",
+    "coffee",
+    "cotton",
+    "grapes",
+    "kidneybeans",
+    "maize",
+    "mango",
+    "rice",
+    "watermelon"
+  ],
+  "metrics": {
+    "accuracy": 0.99625,
+    "precision_macro": 0.9963264077085217,
+    "recall_macro": 0.9962500000000001,
+    "f1_macro": 0.9962575216335129,
+    "roc_auc_ovr": 0.9999809027777777
+  }
+}

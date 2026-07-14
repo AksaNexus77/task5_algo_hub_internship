@@ -1,0 +1,8 @@
+model,accuracy,precision_macro,recall_macro,f1_macro,roc_auc_ovr,best_params,train_seconds
+LightGBM,0.99625,0.9963264077085217,0.9962500000000001,0.9962575216335129,0.9999809027777777,"{'model__num_leaves': 15, 'model__n_estimators': 500, 'model__learning_rate': 0.1}",58.0
+XGBoost,0.995,0.9950609756097561,0.9949999999999999,0.9949996093139554,0.9999722222222224,"{'model__subsample': 0.7, 'model__n_estimators': 300, 'model__max_depth': 4, 'model__learning_rate': 0.1}",37.1
+LogisticRegression,0.995,0.9950764077085215,0.9950000000000001,0.9949995604839229,0.9999826388888888,{'model__C': 10.0},0.7
+SVM,0.995,0.9950764077085215,0.9950000000000001,0.9949834860608654,0.9999878472222222,"{'model__kernel': 'rbf', 'model__C': 5.0}",2.9
+CatBoost,0.99375,0.9937642450142452,0.99375,0.9937338823806904,0.9999774305555555,"{'model__learning_rate': 0.03, 'model__iterations': 300, 'model__depth': 6}",459.3
+RandomForest,0.99125,0.9913236263134639,0.9912500000000002,0.9912249839792799,0.9999548611111112,"{'model__n_estimators': 600, 'model__min_samples_split': 10, 'model__max_depth': 24}",42.0
+GradientBoosting,0.99,0.990297619047619,0.99,0.990067778994604,0.9999409722222222,"{'model__n_estimators': 200, 'model__max_depth': 4, 'model__learning_rate': 0.1}",395.0
